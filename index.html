@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amharic Learning Community</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Amharic Social Learning</h1>
+      <p>Interactive lessons, progress dashboards, real-time chat, voice messaging, and a leaderboard.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="card auth-panel">
+      <h2 id="authTitle">Login</h2>
+      <input id="userName" type="text" placeholder="Full name" class="hidden" autocomplete="name" />
+      <input id="userEmail" type="email" placeholder="Email" autocomplete="username" />
+      <input id="userPassword" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="authSubmit">Login</button>
+      <button id="toggleAuth" type="button">Switch to Sign Up</button>
+      <div id="authMessage" class="status"></div>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div class="card profile-card">
+        <div>
+          <h2 id="greetingTitle">Welcome back</h2>
+          <p>Use lessons and social features to keep your Amharic learning engaging.</p>
+        </div>
+        <div>
+          <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+          <button id="logoutButton">Logout</button>
+        </div>
+      </div>
+
+      <div class="card grid-two">
+        <div class="metric-card">
+          <strong>Progress summary</strong>
+          <span id="progressSummary">Loading progress...</span>
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        </div>
+        <div class="metric-card">
+          <strong>Leaderboard</strong>
+          <div id="leaderboardList"></div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="lessons">Lessons</div>
+        <div class="tab" data-tab="dashboard">Dashboard</div>
+        <div class="tab" data-tab="social">Social</div>
+        <div class="tab" data-tab="chat">Chat</div>
+      </div>
+
+      <section id="lessons" class="tab-content">
+        <div class="section-title">
+          <div>
+            <h2>Interactive Lessons</h2>
+            <p class="section-subtitle">Practice alphabet sounds, vocabulary, and grammar examples.</p>
+          </div>
+        </div>
+        <div id="alphabetList" class="lesson-grid"></div>
+      </section>
+
+      <section id="dashboard" class="tab-content hidden">
+        <div class="section-title">
+          <div>
+            <h2>Lesson Progress Dashboard</h2>
+            <p class="section-subtitle">Track your mastery across alphabet, vocabulary, grammar, and culture.</p>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3>Overall Progress</h3>
+          <canvas id="progressChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="card">
+          <h3>Detailed Category Progress</h3>
+          <div id="categoryProgressContainer" class="category-progress-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3>Lessons Completed</h3>
+          <div id="completedLessonsContainer" class="completed-lessons"></div>
+        </div>
+      </section>
+
+      <section id="social" class="tab-content hidden">
+        <div class="section-title">
+          <div>
+            <h2>Friends</h2>
+            <p class="section-subtitle">Add friends and chat with the community.</p>
+          </div>
+        </div>
+        <div class="grid-two">
+          <div class="sidebar friend-list card">
+            <h3>Friend list</h3>
+            <div id="friendList"></div>
+          </div>
+          <div class="sidebar card">
+            <h3>Add a friend</h3>
+            <input id="friendEmail" type="email" placeholder="Friend's email" />
+            <button id="addFriend">Add Friend</button>
+            <div id="chatStatus" class="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chat" class="tab-content hidden">
+        <div class="section-title">
+          <div>
+            <h2>Chat & Voice Messages</h2>
+            <p class="section-subtitle">Choose a friend, send text, or record voice messages.</p>
+          </div>
+          <div>
+            <strong id="chatTarget">Select a friend to start</strong>
+          </div>
+        </div>
+        <div class="grid-two">
+          <div class="chat-box card">
+            <div id="chatMessages" class="chat-messages"><p style="color: var(--muted);">Select a friend to see messages.</p></div>
+            <div class="chat-window">
+              <textarea id="messageInput" rows="4" placeholder="Type your message..."></textarea>
+              <button id="sendMessage">Send message</button>
+            </div>
+          </div>
+          <div class="sidebar card">
+            <h3>Voice Message</h3>
+            <button id="recordButton">Start Recording</button>
+            <button id="stopButton" disabled>Stop Recording</button>
+            <div id="voiceStatus" class="status"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="container card card-footer">
+    <p>Backend powered by Node.js, Express, MongoDB, Socket.IO and Multer for voice uploads.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
